@@ -1,0 +1,66 @@
+@keyframes zcUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes zcPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes zcSpin{to{transform:rotate(360deg)}}
+@keyframes zcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes zcShine{to{background-position:200% center}}
+@keyframes zcGrad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes zcRing{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+
+/* Scroll progress bar */
+.zc .scrollBar{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),#fbad41);transform-origin:0 50%;transform:scaleX(var(--scroll,0));z-index:100;pointer-events:none}
+
+/* Header shadow on scroll */
+.zc .top{transition:box-shadow .3s}
+.zc .top.scrolled{box-shadow:0 6px 20px rgba(16,24,40,.08)}
+
+/* Scroll reveal */
+.zc .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.zc .reveal.in{opacity:1;transform:none}
+
+/* Hero entrance */
+.zc .heroGrid > div:first-child > *{animation:zcUp .8s cubic-bezier(.2,.7,.2,1) both}
+.zc .heroGrid > div:first-child > :nth-child(2){animation-delay:.1s}
+.zc .heroGrid > div:first-child > :nth-child(3){animation-delay:.2s}
+.zc .heroGrid > div:first-child > :nth-child(4){animation-delay:.3s}
+.zc .heroGrid > div:first-child > :nth-child(5){animation-delay:.4s}
+.zc h1 span{background:linear-gradient(90deg,var(--orange),#fbad41,var(--orange));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:zcShine 4s linear infinite}
+
+/* Hero visual */
+.zc .heroVisual{animation:zcPop .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.zc .orbit{animation:zcSpin 40s linear infinite}
+.zc .molCard{animation:zcFloat 6s ease-in-out infinite}
+.zc .floatTag{animation:zcFloat 5s ease-in-out infinite}
+.zc .floatTag.t2{animation-delay:-2.5s}
+
+/* Buttons & links */
+.zc .btn:hover{transform:translateY(-2px)}
+.zc .btn:active{transform:translateY(0)}
+.zc .btn.primary:hover{box-shadow:0 8px 20px rgba(246,130,31,.35)}
+.zc .heroSearch .btn:hover{transform:none;box-shadow:none}
+.zc .arrow,.zc .more,.zc .announce button{display:inline-block;transition:transform .2s}
+.zc .arrow:hover,.zc .more:hover,.zc .announce button:hover{transform:translateX(4px)}
+.zc .chip{transition:background .2s,color .2s,border-color .2s}
+
+/* Card spotlight */
+.zc .grid .card{position:relative;overflow:hidden;isolation:isolate}
+.zc .grid .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(246,130,31,.13),transparent 60%);opacity:0;transition:opacity .3s}
+.zc .grid .card:hover::before{opacity:1}
+.zc .icon,.zc .stepNo{transition:transform .3s}
+.zc .card:hover .icon,.zc .card:hover .stepNo{transform:rotate(-6deg) scale(1.08)}
+.zc .product img{transition:transform .4s}
+.zc .product:hover img{transform:scale(1.05)}
+
+/* FAQ */
+.zc .faqList details[open] p{animation:zcUp .35s ease both}
+
+/* CTA */
+.zc .cta{background-size:200% 200%;animation:zcGrad 10s ease infinite}
+
+/* Floating buttons */
+.zc .floatWa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:zcRing 2s ease-out infinite}
+.zc .toTop{animation:zcPop .3s both}
+
+@media (prefers-reduced-motion:reduce){
+  .zc *,.zc *::before,.zc *::after{animation:none!important;transition:none!important}
+  .zc .reveal{opacity:1;transform:none}
+}
